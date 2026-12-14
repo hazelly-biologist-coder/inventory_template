@@ -39,3 +39,15 @@ create table public.orders (
   constraint orders_pkey primary key (id),
   constraint orders_item_id_fkey foreign KEY (item_id) references items (id) on delete CASCADE
 ) TABLESPACE pg_default;
+
+create table public.usage_logs (
+  id uuid not null default gen_random_uuid (),
+  item_id uuid null,
+  user_name text not null,
+  used_quantity integer null,
+  level_after text null,
+  crossed_threshold boolean null default false,
+  created_at timestamp with time zone null default now(),
+  constraint usage_logs_pkey primary key (id),
+  constraint usage_logs_item_id_fkey foreign KEY (item_id) references items (id) on delete CASCADE
+) TABLESPACE pg_default;
